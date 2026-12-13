@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>TaskFlow — Simple Task Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TaskFlow home">
+        <span class="brand-mark">✓</span><span>TaskFlow</span>
+      </a>
+      <span class="local-note"><span class="live-dot"></span> Your tasks are saved on this device</span>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+        <h1>Make space for <span>what matters.</span></h1>
+        <p class="subtitle">A clear plan turns busy days into productive ones.</p>
+      </div>
+      <div class="date-card">
+        <span id="todayLabel">TODAY</span>
+        <strong id="todayDate"></strong>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Task summary">
+      <article class="stat-card"><span class="stat-icon total-icon">▤</span><div><span class="stat-label">Total tasks</span><strong id="totalCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon progress-icon">◷</span><div><span class="stat-label">In progress</span><strong id="progressCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon done-icon">✓</span><div><span class="stat-label">Completed</span><strong id="completedCount">0</strong></div></article>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div><p class="eyebrow">STAY ON TRACK</p><h2>My tasks <span id="visibleCount" class="count-pill">0</span></h2></div>
+        <button class="primary-btn" id="addTaskBtn"><span>＋</span> Add task</button>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tasks..." /></label>
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="in-progress">In progress</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+        <select id="sortSelect" aria-label="Sort tasks">
+          <option value="created">Newest first</option>
+          <option value="due">Due date</option>
+          <option value="priority">Priority</option>
+        </select>
+      </div>
+
+      <div id="taskList" class="task-list"></div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-illustration">✓</div>
+        <h3>Nothing on your list yet</h3>
+        <p>Add your first task and take that satisfying first step.</p>
+        <button class="primary-btn" id="emptyAddBtn">＋ Create a task</button>
+      </div>
+    </section>
+    <footer>Simple by design. Focus on one thing at a time.</footer>
+  </main>
+
+  <dialog id="taskDialog">
+    <form id="taskForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">TASK DETAILS</p><h2 id="dialogTitle">Create a task</h2></div><button type="button" class="icon-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <label class="field-label" for="taskTitle">Task name <span>*</span></label>
+      <input id="taskTitle" class="form-control" maxlength="100" placeholder="e.g. Prepare project update" required />
+      <label class="field-label" for="taskDescription">Description <small>OPTIONAL</small></label>
+      <textarea id="taskDescription" class="form-control" rows="3" maxlength="500" placeholder="Add a few details..."></textarea>
+      <div class="form-row">
+        <div><label class="field-label" for="taskDue">Due date</label><input id="taskDue" class="form-control" type="date" /></div>
+        <div><label class="field-label" for="taskPriority">Priority</label><select id="taskPriority" class="form-control"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div>
+      </div>
+      <label class="field-label" for="taskStatus">Status</label>
+      <select id="taskStatus" class="form-control"><option value="active">Active</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancel</button><button type="submit" class="primary-btn" id="saveTaskBtn">Save task</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
